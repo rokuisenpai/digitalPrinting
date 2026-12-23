@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Digital Printing | Defense guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{font:17px/1.55 system-ui,sans-serif;color:#193349;max-width:980px;padding:4vw;margin:auto}h1,h2,h3{line-height:1.2;break-after:avoid}h1{font-size:2.3em;letter-spacing:-.04em}h2{margin-top:2em;border-top:3px solid #157567;padding-top:.6em}h3,a{color:#11675d}nav{background:#edf6f5;padding:1rem}nav ul{columns:2}blockquote{border-left:4px solid #158474;margin:1em 0;padding:.6em 1em;background:#f2f7fa}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{padding:.48em;border-bottom:1px solid #ccdbe0;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#16384e;color:white}tr{break-inside:avoid}pre{overflow:auto;background:#edf6f5;padding:1em}code{overflow-wrap:anywhere}p,blockquote{break-inside:avoid}@media print{body{font-size:10pt;padding:0}h2{break-before:page}th{background:white;color:#193349}a{text-decoration:none}pre{white-space:pre-wrap}}@media(max-width:640px){nav ul{columns:1}table{display:block;overflow:auto}}
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#digital-printing-order-and-costing-system"
+id="toc-digital-printing-order-and-costing-system">Digital Printing
+Order and Costing System</a>
+<ul>
+<li><a href="#opening-statement" id="toc-opening-statement">Opening
+statement</a></li>
+<li><a href="#installation-and-rehearsal-checklist"
+id="toc-installation-and-rehearsal-checklist">Installation and rehearsal
+checklist</a></li>
+<li><a href="#six-person-demonstration"
+id="toc-six-person-demonstration">Six-person demonstration</a></li>
+<li><a href="#architecture-and-leader-handoff"
+id="toc-architecture-and-leader-handoff">Architecture and leader
+handoff</a></li>
+<li><a href="#database-relationships"
+id="toc-database-relationships">Database relationships</a></li>
+<li><a href="#calculation-sheet" id="toc-calculation-sheet">Calculation
+sheet</a></li>
+<li><a href="#panel-questions-and-suggested-answers"
+id="toc-panel-questions-and-suggested-answers">Panel questions and
+suggested answers</a></li>
+<li><a href="#evidence-and-remaining-checks"
+id="toc-evidence-and-remaining-checks">Evidence and remaining
+checks</a></li>
+<li><a href="#complete-project-file-index"
+id="toc-complete-project-file-index">Complete project file
+index</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="digital-printing-order-and-costing-system">Digital Printing
+Order and Costing System</h1>
+<p><strong>Phase 6 · Team handoff and panel defense</strong></p>
+<p>One shared Java console project for six presenters. Open the project
+folder containing pom.xml in IntelliJ. Use this guide to rehearse, then
+use the file index to find the code behind each answer.</p>
+<h2 id="opening-statement">Opening statement</h2>
+<blockquote>
+<p>Our system helps a printing shop answer three questions for each
+order. How much should the customer pay? How much is still unpaid? How
+much do we expect to earn after the entered production costs? We will
+follow one order for ten shirts from pricing to pickup and show how the
+same records produce the owner’s report.</p>
+</blockquote>
+<p>The shop sells shirts, mugs and stickers. Employees enter orders at
+the counter. Customers have no login. Artwork uploads, online checkout,
+design editing and hardware control are outside this project. Each order
+covers a single service and quantity.</p>
+<h2 id="installation-and-rehearsal-checklist">Installation and rehearsal
+checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Extract the ZIP. Open printing-app
+as a Maven project. Select JDK 21 and reload dependencies. The compiler
+targets Java 17.</label></li>
+<li><label><input type="checkbox" />Run the six test classes from
+src/test/java or use <code>mvn test</code> in printing-app. Expect 34
+passing tests. Deliberately invalid inputs produce validation messages.
+A failing assertion or a nonzero error count needs
+attention.</label></li>
+<li><label><input type="checkbox" />Use a separate practice database
+environment. Start MySQL in XAMPP and Apache for phpMyAdmin. Import
+schema.sql once on a fresh setup. If printing_db already has the tables,
+skip import. Never clear live records for this demo.</label></li>
+<li><label><input type="checkbox" />Check DbConnection.java. The
+supplied local settings use localhost, port 3306, database printing_db,
+user root and an empty password. Keep this configuration on a private
+practice machine.</label></li>
+<li><label><input type="checkbox" />Run RepositoryCheck from the test
+folder. A fresh import should show three services, one shirt print
+option and zero orders. This check only reads records.</label></li>
+<li><label><input type="checkbox" />Run App.java once to create its
+IntelliJ configuration. The program runs without an admin. Choose 2 on the login screen to register staff. To also create the admin account: Under Run → Edit Configurations →
+App → Environment variables, set that variable to a private password of
+at least six characters and at most 72 UTF-8 bytes.</label></li>
+<li><label><input type="checkbox" />Run App again. Select 1, enter admin
+and the chosen password. Remove the variable after account creation. It
+does not reset an existing password. Hide the projector during login
+because the IDE can echo passwords.</label></li>
+<li><label><input type="checkbox" />Use a practice staff account. Write
+down its ID and the customer and order IDs. Use the IDs shown on screen.
+Press Enter after actions and choose 0 to go back, log out or
+exit.</label></li>
+<li><label><input type="checkbox" />Check the report before rehearsing.
+The totals below assume no other active orders. On a populated practice
+database compare the change from the starting totals.</label></li>
+</ul>
+<p><strong>Troubleshooting.</strong> For a missing driver or BCrypt
+class, reload Maven dependencies and check network access. For a
+connection error check the server and port. For access denied at
+startup, verify database credentials. For failed app login check the
+account’s archive flag and password. If no options appear, confirm the
+service has an active SIZE, MATERIAL and PRINT_TYPE.</p>
+<h2 id="six-person-demonstration">Six-person demonstration</h2>
+<p>Each presenter can read the quoted line and then perform the action.
+Menu numbers below start from the main menu. Use 0 to leave a
+submenu.</p>
+<h3 id="leader--open-the-shop">Leader · Open the shop</h3>
+<blockquote>
+<p>I use an administrator account to set up staff. Staff can also register from the login screen.</p>
+</blockquote>
+<p>Log in as admin. Choose <strong>5 → 2</strong> to create a practice
+staff account with a unique username and email. Record its ID using
+<strong>5 → 1</strong>. Stay signed in for the catalog
+demonstration.</p>
+<h3 id="services--explain-the-price">Services · Explain the price</h3>
+<blockquote>
+<p>Each product has a base selling price and a separate cost. Each
+option can change both amounts.</p>
+</blockquote>
+<p>Open <strong>4 → 1</strong>. Show T-Shirt, Large, Cotton and DTF.
+Point out the PHP 150 base price, PHP 100 base cost, PHP 50 DTF price
+and PHP 30 DTF cost. Log out and sign in as staff. Try main menu 6 to
+demonstrate denied access.</p>
+<h3 id="customers--find-the-buyer">Customers · Find the buyer</h3>
+<blockquote>
+<p>The order uses the customer’s ID, so two buyers can share a name
+without sharing an order.</p>
+</blockquote>
+<p>Select <strong>1 → 2</strong> and add Ana Cruz with an optional
+practice contact number. Use <strong>1 → 3</strong> and search for Cruz.
+Note the correct customer ID.</p>
+<h3 id="orders--calculate-and-protect-the-order">Orders · Calculate and
+protect the order</h3>
+<blockquote>
+<p>We save the quoted price and cost with the order. A later catalog
+change leaves those amounts intact.</p>
+</blockquote>
+<p>Select <strong>2 → 2</strong>. Choose Ana’s ID, T-Shirt, Large,
+Cotton, DTF and quantity 10. Record the order ID. Use <strong>2 →
+4</strong> to show the unit price and balance. Use <strong>2 →
+5</strong> twice to advance to PRINTING and READY. Try CLAIMED while
+unpaid. The order must remain READY.</p>
+<h3 id="payments--show-the-rejection">Payments · Show the rejection</h3>
+<blockquote>
+<p>We check each payment against the remaining balance. Watch what
+happens if the cashier enters one peso too much.</p>
+</blockquote>
+<p>Use <strong>3 → 2</strong> for each payment. Enter 1200, then try
+801. The second entry must fail. Enter 800. Select <strong>3 →
+3</strong> to show only two accepted payments. Return to <strong>2 →
+5</strong> and enter CLAIMED. Verify the saved status using <strong>2 →
+4</strong>. Log out.</p>
+<h3 id="reports--reconcile-the-totals">Reports · Reconcile the
+totals</h3>
+<blockquote>
+<p>The customer paid PHP 2,000. Our entered costs total PHP 1,300, so
+our estimated profit is PHP 700.</p>
+</blockquote>
+<p>Log in as admin. Use <strong>6 → 1</strong>. Archive the practice
+order with <strong>2 → 6</strong> and rerun the report. Restore with
+<strong>2 → 7</strong> using the saved ID. Rerun the report before
+finishing.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th style="text-align: right;">Orders</th>
+<th style="text-align: right;">Sales</th>
+<th style="text-align: right;">Collected</th>
+<th style="text-align: right;">Unpaid</th>
+<th style="text-align: right;">Cost</th>
+<th style="text-align: right;">Profit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First payment</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">1,200</td>
+<td style="text-align: right;">800</td>
+<td style="text-align: right;">1,300</td>
+<td style="text-align: right;">700</td>
+</tr>
+<tr class="even">
+<td>Paid</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,300</td>
+<td style="text-align: right;">700</td>
+</tr>
+<tr class="odd">
+<td>Archived</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Restored</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,300</td>
+<td style="text-align: right;">700</td>
+</tr>
+</tbody>
+</table>
+<p>All amounts are PHP. To show the first row live, switch to admin
+after the first payment. The report counts every active order regardless
+of status. It has no date filter.</p>
+<h2 id="architecture-and-leader-handoff">Architecture and leader
+handoff</h2>
+<p><strong>Presentation</strong> — App routes the logged-in user. Views
+read input and display results. One Scanner prevents different menus
+from competing for keyboard input.</p>
+<p><strong>Business logic</strong> — Services validate requests and
+compute amounts. For example, OrderServiceImpl asks CatalogService for
+option records and PaymentService for the remaining balance before
+pickup.</p>
+<p><strong>Data access</strong> — Repositories bind values to SQL
+placeholders and read rows into Java objects. Try-with-resources closes
+JDBC resources. Models carry data between the layers.</p>
+<p><strong>Trace one payment.</strong> PaymentView reads an amount →
+PaymentServiceImpl checks the order and unpaid balance →
+PaymentRepositoryImpl locks the order, rechecks the balance and inserts
+the payment in a transaction → PaymentView displays the updated
+balance.</p>
+<p><strong>App.java is already wired.</strong> Keep one DbConnection
+provider. Create the user, customer, service, order, payment and report
+repositories first. Build the payment service before the order service
+because orders depend on it. Pass the services and shared Scanner into
+the views. Call createDefaultAdminIfNone before the login loop. Logout
+returns to showLoginMenu. Registration on the login screen reuses createStaff and always creates a STAFF account.</p>
+<h2 id="database-relationships">Database relationships</h2>
+<p>A primary key identifies one row. A foreign key points to another
+table’s primary key. Each line below reads from one parent to many
+possible child records.</p>
+<pre class="text"><code>users     ──&lt; orders          orders.user_id
+users     ──&lt; payments        payments.user_id
+customers ──&lt; orders          orders.customer_id
+services  ──&lt; service_options service_options.service_id
+services  ──&lt; orders          orders.service_id
+orders    ──&lt; payments        payments.order_id
+
+service_options ──&lt; orders    orders.size_option_id
+service_options ──&lt; orders    orders.material_option_id
+service_options ──&lt; orders    orders.print_option_id</code></pre>
+<p>The three option keys point to the same table. A foreign key checks
+that an option exists. The order service also checks that it belongs to
+the correct product, has the correct type and is active. SalesReport is
+calculated in memory. There is no seventh database table.</p>
+<h2 id="calculation-sheet">Calculation sheet</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Calculation</th>
+<th>Rule</th>
+<th>Ten-shirt example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit selling price</td>
+<td>Base price + size + material + print price</td>
+<td>150 + 0 + 0 + 50 = 200</td>
+</tr>
+<tr class="even">
+<td>Unit production cost</td>
+<td>Base cost + size + material + print cost</td>
+<td>100 + 0 + 0 + 30 = 130</td>
+</tr>
+<tr class="odd">
+<td>Order total</td>
+<td>Unit price × quantity</td>
+<td>200 × 10 = 2,000</td>
+</tr>
+<tr class="even">
+<td>Balance</td>
+<td>Order total − accepted payments</td>
+<td>2,000 − 1,200 − 800 = 0</td>
+</tr>
+<tr class="odd">
+<td>Estimated cost</td>
+<td>Sum of unit cost × quantity for active orders</td>
+<td>130 × 10 = 1,300</td>
+</tr>
+<tr class="even">
+<td>Estimated profit</td>
+<td>Active sales − estimated cost</td>
+<td>2,000 − 1,300 = 700</td>
+</tr>
+</tbody>
+</table>
+<p>Use BigDecimal for money. Compare numeric values with compareTo or
+signum so 0 and 0.00 are treated as equal. SQL DECIMAL(10,2) allows
+eight digits before the decimal point and two after it.</p>
+<h2 id="panel-questions-and-suggested-answers">Panel questions and
+suggested answers</h2>
+<h3 id="leader--accounts-and-integration">Leader · Accounts and
+integration</h3>
+<p><strong>Why use interfaces?</strong> Each interface defines what
+callers can request. During testing we can supply temporary records
+without opening the real database.</p>
+<p><strong>How are passwords checked?</strong> We store a salted BCrypt
+hash. On login BCrypt checks the supplied password against the stored
+hash. Archived accounts cannot log in.</p>
+<p><strong>Where are permissions enforced?</strong> App and the views
+check the user role before opening restricted menus or actions. The
+service methods do not independently authenticate the caller. Another
+client would require additional authorization checks.</p>
+<h3 id="customers">Customers</h3>
+<p><strong>Why allow a missing phone number?</strong> The database
+allows an optional contact number. A customer still needs a name.</p>
+<p><strong>Why keep the phone as text?</strong> Text retains leading
+zeroes. The service limits it to 20 characters but does not verify
+ownership or country format.</p>
+<p><strong>Why archive a customer?</strong> This removes the customer
+from active selection while keeping the link to previous orders. The
+owner can restore the record by ID.</p>
+<h3 id="services-and-prices">Services and prices</h3>
+<p><strong>Why separate Service and ServiceOption?</strong> A shirt may
+have many sizes, materials and print types. Separate rows let us add
+choices without changing the product table.</p>
+<p><strong>Why call the Java class CatalogService?</strong> Service
+already names the product model. CatalogService describes the operations
+that manage those products.</p>
+<p><strong>Can a mug size be used for a shirt?</strong> No. The order
+service compares the selected product ID and option type before
+saving.</p>
+<h3 id="orders">Orders</h3>
+<p><strong>What happens if tomorrow’s prices increase?</strong> The
+order keeps unit_price, unit_cost and total_amount. Displayed catalog
+names are still looked up from their current records.</p>
+<p><strong>Can staff skip straight to READY?</strong> The implemented
+rule advances one step at a time from PENDING to PRINTING to READY to
+CLAIMED. The last transition also requires zero balance.</p>
+<p><strong>What if a customer wants shirts and mugs?</strong> We enter
+two orders for the same customer. The current schema permits one product
+per order.</p>
+<h3 id="payments">Payments</h3>
+<p><strong>Why save each payment separately?</strong> We can show the
+amount, receipt time and receiving user for each installment. Summing
+the entries gives the total paid.</p>
+<p><strong>How do you prevent overpayment?</strong> The service checks
+the balance. The repository locks the order and checks it again before
+saving. A simultaneous-payment test on XAMPP is still needed.</p>
+<p><strong>What if the database read fails?</strong> Repository reads
+signal an error. A missing result must not be treated as a zero balance
+because that could permit an unpaid pickup.</p>
+<h3 id="reports">Reports</h3>
+<p><strong>Why is profit already PHP 700 after a partial
+payment?</strong> Estimated profit uses the order value and entered
+cost. Cash collected is shown separately. The remaining PHP 800 is
+unpaid.</p>
+<p><strong>Why calculate sales separately from payments?</strong>
+Joining one order to two payments can repeat the order amount twice.
+Separate totals count the sale once while including both payments.</p>
+<p><strong>Is PHP 700 the shop’s final net income?</strong> No. The
+estimate depends on the entered costs. Expenses such as rent, waste or
+electricity are excluded unless included in those costs.</p>
+<h2 id="evidence-and-remaining-checks">Evidence and remaining
+checks</h2>
+<p>The standalone JUnit runner passed 34 service tests. Separate console
+checks used temporary H2 tables in MySQL compatibility mode. They
+included staff restrictions, payment rejection, pickup, order archive
+and restoration. The H2 test harness is separate from the project. The
+supplied application uses MySQL Connector/J.</p>
+<p>Before presenting, run Maven and the walkthrough on the actual
+Windows/XAMPP computer. Maven could not resolve its plugin host in the
+build environment. No live XAMPP or concurrent payment result is
+claimed. To check concurrency in a practice database, use two sessions
+to attempt payments of 60 on the same order with a balance of 100.
+Expect one accepted payment and a final balance of 40. Verify the
+history after both attempts.</p>
+<h2 id="complete-project-file-index">Complete project file index</h2>
+<p>All paths start inside printing-app. Each feature owner maintains
+their own model, repository, service, view and test.</p>
+<h3 id="leader-and-shared-files">Leader and shared files</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pom.xml</code></td>
+<td>Java target, dependencies and Maven plugins.</td>
+</tr>
+<tr class="even">
+<td><code>schema.sql</code></td>
+<td>Six tables, keys, sample products and options.</td>
+</tr>
+<tr class="odd">
+<td><code>README.md</code></td>
+<td>Setup instructions and earlier phase notes.</td>
+</tr>
+<tr class="even">
+<td><code>HANDOFF.md</code></td>
+<td>Editable defense guide.</td>
+</tr>
+<tr class="odd">
+<td><code>Panel-Guide.html</code></td>
+<td>Offline, printable copy of this guide.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/App.java</code></td>
+<td>Connects dependencies, runs login and routes the main menu.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/config/DbConnection.java</code></td>
+<td>Opens a JDBC connection for each request.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/ConsoleView.java</code></td>
+<td>Shared input, currency formatting, role checks and navigation.</td>
+</tr>
+<tr class="odd">
+<td><code>src/test/java/com/joysistvi/printingapp/RepositoryCheck.java</code></td>
+<td>Reads counts from the configured database.</td>
+</tr>
+<tr class="even">
+<td><code>src/test/java/com/joysistvi/printingapp/ServiceCheck.java</code></td>
+<td>Runs sample service operations in memory.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="leader-and-accounts">Leader and accounts</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/model/User.java</code></td>
+<td>Account credentials, role and archive state.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/UserRepository.java</code></td>
+<td>Defines methods for account lookup, creation and archive
+operations.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/UserRepositoryImpl.java</code></td>
+<td>Runs SQL for account lookup, creation and archive operations.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/service/UserService.java</code></td>
+<td>Defines calls for BCrypt login, staff validation and first admin
+setup.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/service/UserServiceImpl.java</code></td>
+<td>Implements BCrypt login, staff validation and first admin
+setup.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/UserView.java</code></td>
+<td>Handles login and staff management.</td>
+</tr>
+<tr class="odd">
+<td><code>src/test/java/com/joysistvi/printingapp/UserServiceTest.java</code></td>
+<td>6 isolated JUnit tests.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="customers-1">Customers</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/model/Customer.java</code></td>
+<td>Buyer name, contact and archive state.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/CustomerRepository.java</code></td>
+<td>Defines methods for customer lookup, search and updates.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/CustomerRepositoryImpl.java</code></td>
+<td>Runs SQL for customer lookup, search and updates.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/service/CustomerService.java</code></td>
+<td>Defines calls for name and contact validation.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/service/CustomerServiceImpl.java</code></td>
+<td>Implements name and contact validation.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/CustomerView.java</code></td>
+<td>Handles customers menu input and output.</td>
+</tr>
+<tr class="odd">
+<td><code>src/test/java/com/joysistvi/printingapp/CustomerServiceTest.java</code></td>
+<td>5 isolated JUnit tests.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="services-and-prices-1">Services and prices</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/model/Service.java</code></td>
+<td>Product with base price and cost.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/model/ServiceOption.java</code></td>
+<td>One size, material or print choice and its price and cost
+additions.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/ServiceRepository.java</code></td>
+<td>Defines methods for product and option maintenance.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/ServiceRepositoryImpl.java</code></td>
+<td>Runs SQL for product and option maintenance.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/service/CatalogService.java</code></td>
+<td>Defines calls for price limits and option types.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/service/CatalogServiceImpl.java</code></td>
+<td>Implements price limits and option types.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/ServiceView.java</code></td>
+<td>Handles services and prices menu input and output.</td>
+</tr>
+<tr class="even">
+<td><code>src/test/java/com/joysistvi/printingapp/CatalogServiceTest.java</code></td>
+<td>5 isolated JUnit tests.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="orders-1">Orders</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/model/Order.java</code></td>
+<td>Selected IDs, quantity, stored prices and status.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/OrderRepository.java</code></td>
+<td>Defines methods for order storage, search and status changes.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/OrderRepositoryImpl.java</code></td>
+<td>Runs SQL for order storage, search and status changes.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/service/OrderService.java</code></td>
+<td>Defines calls for pricing, option checks and pickup rules.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/service/OrderServiceImpl.java</code></td>
+<td>Implements pricing, option checks and pickup rules.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/OrderView.java</code></td>
+<td>Handles orders menu input and output.</td>
+</tr>
+<tr class="odd">
+<td><code>src/test/java/com/joysistvi/printingapp/OrderServiceTest.java</code></td>
+<td>8 isolated JUnit tests.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="payments-1">Payments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/model/Payment.java</code></td>
+<td>Amount, order, receiver and payment time.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/PaymentRepository.java</code></td>
+<td>Defines methods for payment history, totals and transactional
+writes.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/PaymentRepositoryImpl.java</code></td>
+<td>Runs SQL for payment history, totals and transactional writes.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/service/PaymentService.java</code></td>
+<td>Defines calls for payment limits and remaining balance.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/service/PaymentServiceImpl.java</code></td>
+<td>Implements payment limits and remaining balance.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/PaymentView.java</code></td>
+<td>Handles payments menu input and output.</td>
+</tr>
+<tr class="odd">
+<td><code>src/test/java/com/joysistvi/printingapp/PaymentServiceTest.java</code></td>
+<td>6 isolated JUnit tests.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reports-1">Reports</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Project path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/model/SalesReport.java</code></td>
+<td>Computed sales, payments, costs and profit.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/ReportRepository.java</code></td>
+<td>Defines methods for totals for active orders.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/repository/ReportRepositoryImpl.java</code></td>
+<td>Runs SQL for totals for active orders.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/service/ReportService.java</code></td>
+<td>Defines calls for unpaid balance and estimated profit.</td>
+</tr>
+<tr class="odd">
+<td><code>src/main/java/com/joysistvi/printingapp/service/ReportServiceImpl.java</code></td>
+<td>Implements unpaid balance and estimated profit.</td>
+</tr>
+<tr class="even">
+<td><code>src/main/java/com/joysistvi/printingapp/cliview/ReportView.java</code></td>
+<td>Handles reports menu input and output.</td>
+</tr>
+<tr class="odd">
+<td><code>src/test/java/com/joysistvi/printingapp/ReportServiceTest.java</code></td>
+<td>4 isolated JUnit tests.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
